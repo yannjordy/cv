@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CV – Kitio Guemeve Yann Jordy</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-primary:#0a0e14;
+    --bg-secondary:#151b24;
+    --card-bg:#1a2332;
+    --accent:#00ffcc;
+    --accent-dim:#00ccaa;
+    --gold:#f4c430;
+    --text-primary:#e8eef0;
+    --text-secondary:#9aa5b8;
+    --border:rgba(0,255,204,0.1);
+  }
+  
+  *{box-sizing:border-box;margin:0;padding:0}
+  
+  body{
+    margin:0;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    background:radial-gradient(circle at 20% 20%, #0f1419 0%, #050810 100%);
+    color:var(--text-primary);
+    padding:40px 20px;
+    min-height:100vh;
+  }
+  
+  .container{
+    max-width:1000px;
+    margin:0 auto;
+    background:linear-gradient(135deg, rgba(26,35,50,0.4), rgba(15,20,30,0.6));
+    border-radius:16px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:350px 1fr;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px var(--border);
+    backdrop-filter:blur(10px);
+  }
+  
+  /* Sidebar */
+  .side{
+    padding:40px 32px;
+    background:linear-gradient(180deg, rgba(0,255,204,0.03), rgba(0,0,0,0.2));
+    border-right:1px solid var(--border);
+    position:relative;
+  }
+  
+  .side::before{
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;
+    height:4px;
+    background:linear-gradient(90deg, var(--accent), var(--gold));
+  }
+  
+  .profile-header{
+    margin-bottom:32px;
+  }
+  
+  .name{
+    font-size:1.65rem;
+    font-weight:800;
+    background:linear-gradient(135deg, var(--accent) 0%, #00d4aa 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    letter-spacing:-0.5px;
+    line-height:1.2;
+    margin-bottom:8px;
+  }
+  
+  .role{
+    color:var(--text-secondary);
+    font-size:0.95rem;
+    font-weight:400;
+    line-height:1.5;
+  }
+  
+  .section{
+    margin-top:28px;
+  }
+  
+  h3{
+    font-size:0.85rem;
+    font-weight:700;
+    color:var(--gold);
+    text-transform:uppercase;
+    letter-spacing:1.2px;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  
+  h3::before{
+    content:'';
+    width:3px;
+    height:14px;
+    background:var(--accent);
+    border-radius:2px;
+  }
+  
+  .contact-item{
+    margin:10px 0;
+    color:var(--text-secondary);
+    font-size:0.9rem;
+    display:flex;
+    align-items:start;
+    gap:8px;
+    line-height:1.5;
+    word-break:break-all;
+  }
+  
+  .contact-item::before{
+    content:'▸';
+    color:var(--accent);
+    font-weight:700;
+    flex-shrink:0;
+  }
+
+  .contact-item a{
+    color:var(--text-secondary);
+    text-decoration:none;
+    transition:color 0.3s ease;
+  }
+
+  .contact-item a:hover{
+    color:var(--accent);
+  }
+  
+  .skill-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:12px;
+  }
+  
+  .pill{
+    background:linear-gradient(135deg, rgba(0,255,204,0.08), rgba(0,255,204,0.03));
+    padding:8px 14px;
+    border-radius:6px;
+    font-size:0.85rem;
+    color:var(--text-primary);
+    border:1px solid rgba(0,255,204,0.15);
+    font-weight:500;
+    transition:all 0.3s ease;
+  }
+  
+  .pill:hover{
+    background:rgba(0,255,204,0.12);
+    border-color:var(--accent);
+    transform:translateY(-2px);
+  }
+  
+  .lang-item{
+    color:var(--text-secondary);
+    font-size:0.9rem;
+    margin:8px 0;
+    padding-left:12px;
+    border-left:2px solid var(--accent-dim);
+  }
+  
+  /* Main content */
+  .main{
+    padding:40px 36px;
+  }
+  
+  .summary{
+    background:linear-gradient(135deg, rgba(0,255,204,0.05), rgba(244,196,48,0.03));
+    padding:20px 24px;
+    border-radius:10px;
+    border-left:4px solid var(--accent);
+    margin-bottom:32px;
+  }
+  
+  .summary p{
+    color:var(--text-primary);
+    font-size:1rem;
+    line-height:1.7;
+    font-weight:400;
+  }
+  
+  .main h3{
+    font-size:1rem;
+    margin-bottom:20px;
+    margin-top:36px;
+  }
+  
+  .main h3:first-of-type{
+    margin-top:0;
+  }
+  
+  .job{
+    margin-bottom:24px;
+    padding-left:20px;
+    border-left:2px solid rgba(0,255,204,0.2);
+    position:relative;
+    transition:all 0.3s ease;
+  }
+  
+  .job::before{
+    content:'';
+    position:absolute;
+    left:-5px;
+    top:6px;
+    width:8px;
+    height:8px;
+    background:var(--accent);
+    border-radius:50%;
+    box-shadow:0 0 12px var(--accent);
+  }
+  
+  .job:hover{
+    border-left-color:var(--accent);
+  }
+  
+  .job h4{
+    font-size:1.05rem;
+    color:#fff;
+    font-weight:600;
+    margin-bottom:6px;
+  }
+
+  .job h4 a{
+    color:#fff;
+    text-decoration:none;
+    transition:color 0.3s ease;
+  }
+
+  .job h4 a:hover{
+    color:var(--accent);
+  }
+  
+  .meta{
+    color:var(--accent-dim);
+    font-size:0.85rem;
+    margin-bottom:10px;
+    font-weight:500;
+    display:inline-block;
+    padding:3px 10px;
+    background:rgba(0,255,204,0.08);
+    border-radius:4px;
+  }
+  
+  .job p{
+    color:var(--text-secondary);
+    font-size:0.95rem;
+    line-height:1.6;
+  }
+  
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:16px;
+    margin-top:16px;
+  }
+  
+  .project-card{
+    background:linear-gradient(135deg, rgba(26,35,50,0.6), rgba(15,20,30,0.4));
+    padding:18px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    transition:all 0.3s ease;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+  }
+  
+  .project-card::before{
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;
+    height:3px;
+    background:linear-gradient(90deg, var(--accent), transparent);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform 0.3s ease;
+  }
+  
+  .project-card:hover{
+    border-color:var(--accent);
+    transform:translateY(-4px);
+    box-shadow:0 8px 24px rgba(0,255,204,0.15);
+  }
+  
+  .project-card:hover::before{
+    transform:scaleX(1);
+  }
+  
+  .project-card strong{
+    display:block;
+    color:#fff;
+    font-size:0.95rem;
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  
+  .project-card .small{
+    color:var(--text-secondary);
+    font-size:0.85rem;
+    line-height:1.5;
+  }
+  
+  .education-item{
+    background:rgba(244,196,48,0.05);
+    padding:16px 20px;
+    border-radius:8px;
+    border-left:3px solid var(--gold);
+    margin-bottom:12px;
+  }
+  
+  .education-item strong{
+    color:#fff;
+    font-size:1rem;
+    display:block;
+    margin-bottom:4px;
+  }
+  
+  .education-item p{
+    color:var(--text-secondary);
+    font-size:0.9rem;
+  }
+  
+  .interests{
+    color:var(--text-secondary);
+    font-size:0.95rem;
+    line-height:1.8;
+    padding-left:20px;
+  }
+  
+  @media print{
+    body{padding:0;background:#fff}
+    .container{box-shadow:none;max-width:100%}
+    .pill:hover,.project-card:hover,.job:hover{transform:none}
+  }
+  
+  @media(max-width:900px){
+    .container{
+      grid-template-columns:1fr;
+    }
+    .side{
+      border-right:none;
+      border-bottom:1px solid var(--border);
+    }
+    body{padding:20px 10px}
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="document">
+    <aside class="side" aria-label="Profil">
+      <div class="profile-header">
+        <div class="name">Kitio Guemeve<br>Yann Jordy</div>
+        <div class="role">Développeur Full-Stack<br>IA & Systèmes Embarqués</div>
+      </div>
+
+      <div class="section">
+        <h3>Contact</h3>
+        <div class="contact-item">Douala, Cameroun</div>
+        <div class="contact-item"><a href="mailto:guemeve5@gmail.com">guemeve5@gmail.com</a></div>
+        <div class="contact-item">+237 698 11 17 71</div>
+        <div class="contact-item"><a href="https://github.com/yannjordy" target="_blank">github.com/yannjordy</a></div>
+      </div>
+
+      <div class="section">
+        <h3>Compétences</h3>
+        <div class="skill-grid">
+          <span class="pill">Python</span>
+          <span class="pill">Java</span>
+          <span class="pill">HTML/CSS/JS</span>
+          <span class="pill">Flutter</span>
+          <span class="pill">Firebase/supabase</span>
+          <span class="pill">MongoDB</span>
+          <span class="pill">Raspberry Pi</span>
+          <span class="pill">IA / ML</span>
+          <span class="pill">Git</span>
+          <span class="pill">UI/UX</span>
+          <span class="pill">Vercel</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Langues</h3>
+        <div class="lang-item"><strong>Français</strong> – Excellent</div>
+        <div class="lang-item"><strong>Anglais</strong> – Débutant</div>
+      </div>
+
+      <div class="section">
+        <h3>Disponibilité</h3>
+        <div class="contact-item">Stage rémunéré</div>
+        <div class="contact-item">Freelance actif</div>
+        <div class="contact-item">Immédiatement</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="summary">
+        <p>Développeur polyvalent passionné par l'innovation technologique, spécialisé dans le développement web/mobile, l'intelligence artificielle et les systèmes embarqués. Étudiant en 2ᵉ année de DUT Génie Informatique, je recherche activement un stage rémunéré pour mettre en pratique mes compétences et contribuer à des projets concrets.</p>
+      </div>
+
+      <section>
+        <h3>Projets Web & E-commerce</h3>
+        
+        <div class="job">
+          <h4><a href="https://kwelly-shop.vercel.app/" target="_blank">Kwelly Shop – Plateforme E-commerce Digitale</a></h4>
+          <div class="meta">HTML, CSS, JavaScript | Vercel</div>
+          <p>Conception et développement d'une boutique en ligne moderne pour la vente de produits numériques. Interface utilisateur intuitive avec système de navigation fluide et fonctionnalités e-commerce complètes.</p>
+        </div>
+
+        <div class="job">
+          <h4><a href="https://meuble-chic.vercel.app/" target="_blank">Meuble Chic – Site E-commerce Mobilier</a></h4>
+          <div class="meta">HTML, CSS, JavaScript | Vercel</div>
+          <p>Développement d'une plateforme de vente en ligne spécialisée dans le mobilier. Design élégant et responsive avec galerie produits, système de filtrage et optimisation SEO.</p>
+        </div>
+
+        <div class="job">
+          <h4><a href="https://tapissier-decorateurs.vercel.app/" target="_blank">Tapissier Décorateurs – Site Professionnel</a></h4>
+          <div class="meta">HTML, CSS, JavaScript | Vercel</div>
+          <p>Création d'un site vitrine pour un artisan menuisier-tapissier. Présentation des services, portfolio de réalisations et interface responsive optimisée pour la conversion client.</p>
+        </div>
+
+        <div class="job">
+          <h4><a href="https://torimaka-sabre.vercel.app/" target="_blank">Torimaka Sabre – Interface UI Design</a></h4>
+          <div class="meta">HTML, CSS, JavaScript | UI/UX</div>
+          <p>Conception d'une interface utilisateur moderne et créative avec focus sur l'expérience utilisateur. Animations fluides et design d'interface contemporain.</p>
+        </div>
+      </section>
+
+      <section>
+        <h3>Formation</h3>
+        <div class="education-item">
+          <strong>DUT en Génie Informatique</strong>
+          <p>Institut Universitaire de Technologie (IUT) de Douala – 2ᵉ année (2024-2025)</p>
+        </div>
+        <div class="education-item">
+          <strong>Baccalauréat Série D</strong>
+          <p>Douala – 2023-2024</p>
+        </div>
+      </section>
+
+      <section>
+        <h3>Centres d'intérêt</h3>
+        <p class="interests">Intelligence artificielle • Programmation • Freelancing • Électronique & systèmes embarqués • Création de produits digitaux • Veille technologique</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
